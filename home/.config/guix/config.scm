@@ -114,6 +114,7 @@
   make ;; (nix: gnumake)
   guile ;; needed for various scripts
   ;; python ;; (nix: python3)
+  uv ;; a package manager for python.
   ;; racket
   ;; chez ;; provides `scheme' - r6rs compiler
   ;; chibi ;; provides `chibi-scheme' - r7rs interpreter
