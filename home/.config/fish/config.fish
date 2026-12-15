@@ -9,11 +9,10 @@ end
 
 function fish_greeting
 	# Display a startup transcript without submitting commands to the shell.
-	set -l header (get_prompt_header | string collect -N)
+	actually_recalculate_prompt
+	set -l header "$PPROM"
+	printf '%s%s\n%s\n%s\n%s\n' "$header" 'pwd ; hostname ; whoami' "$PWD" "$hostname" "$USER"
 	printf '%s%s\n%s\n' "$header" 'echo $SHELL' "$SHELL"
-	printf '%s%s\n%s\n' "$header" 'pwd' "$PWD"
-	printf '%s%s\n%s\n' "$header" 'hostname' "$hostname"
-	printf '%s%s\n%s\n' "$header" 'whoami' (command id -un)
 	printf '%s%s\n%s\n' "$header" 'date' (command date)
 end
 
